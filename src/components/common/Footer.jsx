@@ -8,6 +8,7 @@ export default function Footer({ setActiveTab }) {
   const linkedinUrl = 'https://www.linkedin.com/in/zahidhussainmarketer/';
   const facebookUrl = 'https://www.facebook.com/ZahidHussainPro';
   const blogUrl = 'https://biztools.zahidhussainofficial.com/';
+  const auditAppUrl = 'https://app.zahidhussainofficial.com/';
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -137,6 +138,9 @@ export default function Footer({ setActiveTab }) {
                   <span>BizTools Blog</span>
                   <ExternalLink size={12} />
                 </a>
+              </li>
+              <li>
+                <a href={auditAppUrl} target="_blank" rel="noopener noreferrer" className="text-slate-400 hover:text-[#f9570c] transition text-sm">RankReady SEO Audit SaaS</a>
               </li>
               <li>
                 <button onClick={() => handleNav('contact')} className="hover:text-white transition-colors cursor-pointer">

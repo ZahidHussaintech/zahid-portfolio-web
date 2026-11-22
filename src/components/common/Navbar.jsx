@@ -9,7 +9,8 @@ export default function Navbar({ activeTab, setActiveTab }) {
     { id: 'about', label: 'About' },
     { id: 'projects', label: 'Projects' },
     { id: 'services', label: 'Services' },
-    { id: 'blog', label: 'Blog', isExternal: true, url: 'https://biztools.zahidhussainofficial.com/' },
+    { id: 'blog', label: 'SEO Tools', isExternal: true, url: 'https://biztools.zahidhussainofficial.com/' },
+    { id: 'audit-saas', label: 'SEO Audit App', isExternal: true, url: 'https://app.zahidhussainofficial.com/' },
     { id: 'contact', label: 'Contact' },
   ];
 
