@@ -15,7 +15,7 @@ export const BLOG_POSTS = [
     readingTime: '8 min read',
     excerpt:
       'Your homepage can look perfect and still lose enquiries before it finishes loading. This guide explains the three Core Web Vitals in plain language — and the practical fixes behind each one.',
-    heroImage: '/images/personal-branding-high-performance-websites.webp',
+    heroImage: '/images/blog/core-web-vitals-fix-guide.webp',
     heroAlt: 'Fast, high-performance business website design by Zahid Hussain',
     faqs: [
       {
