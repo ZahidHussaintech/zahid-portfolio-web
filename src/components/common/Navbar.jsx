@@ -13,7 +13,8 @@ export default function Navbar({ activeTab, setActiveTab }) {
       { id: 'web-development', label: 'Web Development' },
       { id: 'core-web-vitals', label: 'Core Web Vitals' },
     ] },
-    { id: 'blog', label: 'Blog' },
+    { id: 'blog', label: 'SEO Tools', isExternal: true, url: 'https://biztools.zahidhussainofficial.com/' },
+    { id: 'audit-saas', label: 'SEO Audit App', isExternal: true, url: 'https://app.zahidhussainofficial.com/' },
     { id: 'contact', label: 'Contact' },
   ];
 

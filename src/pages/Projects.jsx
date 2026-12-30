@@ -29,41 +29,8 @@ export default function Projects({ setActiveTab }) {
     { id: 'wordpress-seo', label: 'WordPress & Technical SEO' }
   ];
 
-  // 1. Top 3 Recent Production Deployments
+  // 1. Featured: RankReady, ClinicFlow, BizTools mockups (Home shows Rose Garden, Sindhu Paras, Portfolio)
   const projectCards = [
-    {
-      id: 'rose-garden',
-      categoryType: 'b2b-export',
-      categoryBadge: 'Category: B2B Digital Marketing',
-      title: 'Rose Garden Group',
-      description: 'Digital marketing, SEO indexing, and online presence development for a premier sesame seeds and food commodities exporter.',
-      stack: 'WordPress • SEO • B2B Marketing',
-      image: '/images/mockups/Rose-Garden-Group-Mockup.webp',
-      fallback: '/portfolio/rose-garden-b2b-export-website-seo.webp',
-      link: 'https://rosegardengroup.pk/'
-    },
-    {
-      id: 'sindhuparas',
-      categoryType: 'b2b-export',
-      categoryBadge: 'Category: Custom React & Export Portal',
-      title: 'Sindhuparas Agro Export',
-      description: 'High-speed B2B commodity portal engineered for machine-cleaned sesame seeds, flaxseed, and organic Pakistani dates with FOB inquiry funnels.',
-      stack: 'React • Tailwind CSS • Netlify • B2B SEO',
-      image: '/images/mockups/Sindhu-Paras-Mockup.webp',
-      fallback: '/portfolio/sindhuparas-b2b-sesame-seeds-dates-export.webp',
-      link: null
-    },
-    {
-      id: 'zahid-portfolio',
-      categoryType: 'fullstack',
-      categoryBadge: 'Category: Personal Brand & Systems',
-      title: 'Zahid Hussain Portfolio',
-      description: 'Enterprise telemetry showcase highlighting full-stack MERN engineering, Cisco Data Analytics pipelines, and technical network security standards.',
-      stack: 'React • Node.js • Cisco Analytics • SEO',
-      image: '/images/mockups/Portfolio-Mockup.webp',
-      fallback: '/portfolio/zahid-hussain-full-stack-mern-cisco-portfolio.webp',
-      link: null
-    },
     {
       id: 'rankready',
       categoryType: 'fullstack',
@@ -96,7 +63,40 @@ export default function Projects({ setActiveTab }) {
       image: '/images/mockups/BizTools-Studio-Mockup.webp',
       fallback: '/images/mockups/BizTools-Studio-Mockup.webp',
       link: null
-    }
+    },
+    {
+      id: 'rose-garden',
+      categoryType: 'b2b-export',
+      categoryBadge: 'Category: B2B Digital Marketing',
+      title: 'Rose Garden Group',
+      description: 'Digital marketing, SEO indexing, and online presence development for a premier sesame seeds and food commodities exporter.',
+      stack: 'WordPress • SEO • B2B Marketing',
+      image: '/images/portfolio/rose-garden-b2b-export-website-seo.webp',
+      fallback: '/images/portfolio/rose-garden-b2b-export-website-seo.webp',
+      link: 'https://rosegardengroup.pk/'
+    },
+    {
+      id: 'sindhuparas',
+      categoryType: 'b2b-export',
+      categoryBadge: 'Category: Custom React & Export Portal',
+      title: 'Sindhuparas Agro Export',
+      description: 'High-speed B2B commodity portal engineered for machine-cleaned sesame seeds, flaxseed, and organic Pakistani dates with FOB inquiry funnels.',
+      stack: 'React • Tailwind CSS • Netlify • B2B SEO',
+      image: '/images/portfolio/sindhuparas-b2b-sesame-seeds-dates-export.webp',
+      fallback: '/images/portfolio/sindhuparas-b2b-sesame-seeds-dates-export.webp',
+      link: null
+    },
+    {
+      id: 'zahid-portfolio',
+      categoryType: 'fullstack',
+      categoryBadge: 'Category: Personal Brand & Systems',
+      title: 'Zahid Hussain Portfolio',
+      description: 'Enterprise telemetry showcase highlighting full-stack MERN engineering, Cisco Data Analytics pipelines, and technical network security standards.',
+      stack: 'React • Node.js • Cisco Analytics • SEO',
+      image: '/images/portfolio/zahid-hussain-full-stack-mern-cisco-portfolio.webp',
+      fallback: '/images/portfolio/zahid-hussain-full-stack-mern-cisco-portfolio.webp',
+      link: null
+    },
   ];
 
   // 2. 6 Practice & Deep-Dive Prototype Screenshots (Hover Slow Scroll)
