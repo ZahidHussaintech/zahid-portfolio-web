@@ -23,7 +23,7 @@ export default function Blog({ setActiveTab }) {
           {BLOG_POSTS.map((post) => (
             <article key={post.slug} className="rounded-3xl border border-slate-800 bg-slate-900/60 overflow-hidden hover:border-[#f9570c]/70 transition-all group">
               <button onClick={() => setActiveTab?.(post.slug)} className="block w-full text-left cursor-pointer">
-                <img src={post.heroImage} alt={post.heroAlt} className="w-full aspect-video object-cover" loading="lazy" />
+                <img src={post.heroImage} alt={post.heroAlt} className="w-full aspect-video object-cover" loading="lazy" decoding="async" width="2048" height="1152" />
                 <div className="p-7 sm:p-9">
                   <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-slate-400">
                     <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-[#f9570c]/50 bg-[#f9570c]/10 text-[#f9570c] font-bold uppercase tracking-widest text-[10px]">{post.category}</span>

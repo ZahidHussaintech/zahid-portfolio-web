@@ -1,4 +1,3 @@
-import React from 'react';
 import { Check, CornerDownRight, Mail, FileDown } from 'lucide-react';
 
 export default function AboutMe({ setActiveTab }) {
@@ -57,6 +56,7 @@ export default function AboutMe({ setActiveTab }) {
               <img 
                 src="/images/about-zahid.webp" 
                 alt="Zahid Hussain - Digital Marketer & Developer" 
+                loading="lazy" decoding="async"
                 className="w-full h-full object-cover object-top"
                 onError={(e) => {
                   if (!e.target.src.includes('.png') && !e.target.src.includes('.jpg')) {

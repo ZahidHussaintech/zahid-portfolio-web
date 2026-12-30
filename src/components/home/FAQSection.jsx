@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { CornerDownRight, Plus, Minus } from 'lucide-react';
 import { HOME_FAQS } from '../../data/services.js';
 

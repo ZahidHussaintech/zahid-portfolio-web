@@ -1,6 +1,4 @@
-import React from 'react';
-
-export default function Hero({ setActiveTab }) {
+export default function Hero() {
   // Tamam 20 tools sanitized aur balanced orbit distribution me
   const tools = [
     // --- Inner Orbit Band ---
@@ -250,7 +248,8 @@ export default function Hero({ setActiveTab }) {
 
   <img
     src="/images/zahid-profile.webp"
-    alt="Zahid Hussain"
+    alt="Zahid Hussain, technical SEO and full-stack web developer in Karachi"
+    fetchPriority="high"
     className="w-full h-full object-contain object-bottom drop-shadow-[0_18px_35px_rgba(0,0,0,0.9)] [mask-image:linear-gradient(to_bottom,black_82%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_bottom,black_82%,transparent_100%)]"
     onError={(e) => {
       if (!e.target.src.includes('.jpg')) {

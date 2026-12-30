@@ -1,19 +1,8 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { 
   CornerDownRight, 
   ExternalLink, 
-  Layers, 
-  Code2, 
-  Globe2, 
-  CheckCircle2, 
-  ShieldCheck,
-  Building2,
-  Cpu,
   ArrowRight,
-  Database,
-  Search,
-  Sparkles,
-  Mail,
   Briefcase
 } from 'lucide-react';
 
@@ -407,6 +396,7 @@ export default function Projects({ setActiveTab }) {
                   <img 
                     src={card.image} 
                     alt={`${card.title} project by Zahid Hussain`}
+                    loading="lazy" decoding="async"
                     className={`w-full h-full transition-transform duration-500 ease-out group-hover:scale-105 ${card.image.includes('/mockups/') ? 'object-contain' : 'object-cover object-top'}`}
                     onError={(e) => {
                       if (e.target.src.indexOf(card.fallback) === -1) {
@@ -436,7 +426,6 @@ export default function Projects({ setActiveTab }) {
                       {card.stack}
                     </p>
 
-                    {card.link ? (
                     <a 
                       href={card.link}
                       target="_blank"
@@ -446,9 +435,6 @@ export default function Projects({ setActiveTab }) {
                       <span>View Project</span>
                       <span>→</span>
                     </a>
-                    ) : (
-                    <span className="inline-flex items-center justify-center gap-2 bg-slate-100 text-slate-500 py-3 px-8 rounded-full text-xs font-bold tracking-wide w-full sm:w-auto">Project showcase — link on request</span>
-                    )}
                   </div>
                 </div>
 
@@ -485,6 +471,7 @@ export default function Projects({ setActiveTab }) {
               <img 
                 src="/images/projects/rose-garden-full-website-wireframe-seo.webp" 
                 alt="Rose Garden Group Full Website Architecture by Zahid Hussain"
+                loading="lazy" decoding="async"
                 className="w-full h-auto object-cover rounded-xl"
                 onError={(e) => {
                   e.target.src = '/portfolio/rose-garden-b2b-export-website-seo.webp';
@@ -593,6 +580,7 @@ export default function Projects({ setActiveTab }) {
                   <img
                     src={item.image}
                     alt={`${item.title} Screenshot by Zahid Hussain`}
+                    loading="lazy" decoding="async"
                     className="w-full h-auto object-cover object-top absolute top-0 left-0 transition-transform duration-700 ease-out group-hover:-translate-y-[calc(100%-360px)] group-hover:transition-transform group-hover:duration-[6500ms] group-hover:ease-linear"
                     onError={(e) => {
                       e.target.src = '/portfolio/rose-garden-b2b-export-website-seo.webp';

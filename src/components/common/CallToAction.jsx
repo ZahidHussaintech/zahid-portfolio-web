@@ -1,5 +1,4 @@
-import React from 'react';
-import { CornerDownRight, ArrowRight, Mail } from 'lucide-react';
+import { CornerDownRight, ArrowRight } from 'lucide-react';
 
 export default function CallToAction({ setActiveTab }) {
   const directEmail = 'contact@zahidhussainofficial.com';

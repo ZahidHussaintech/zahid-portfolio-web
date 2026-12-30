@@ -1,4 +1,3 @@
-import React from 'react';
 import { CornerDownRight, ExternalLink } from 'lucide-react';
 
 export default function FeaturedPortfolio({ setActiveTab }) {

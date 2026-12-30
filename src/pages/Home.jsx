@@ -1,4 +1,3 @@
-import React from 'react';
 import Hero from '../components/home/Hero';
 import ValueProposition from '../components/home/ValueProposition';
 import WhyHireMe from '../components/home/WhyHireMe';
@@ -17,7 +16,7 @@ import CallToAction from '../components/common/CallToAction';
 export default function Home({ setActiveTab }) {
   return (
     <>
-      <Hero setActiveTab={setActiveTab} />
+      <Hero />
       <ValueProposition setActiveTab={setActiveTab} />
       <WhyHireMe setActiveTab={setActiveTab} />
       <AboutMe setActiveTab={setActiveTab} />

@@ -5,20 +5,16 @@ import {
   FileDown, 
   Code2, 
   Search, 
-  Database, 
   TrendingUp,
   LineChart,
   CheckCircle2,
-  Mail,
   ArrowRight,
   Briefcase,
   Users2,
   Binary,
   Target,
   ExternalLink,
-  Laptop,
-  Layers,
-  Sparkles
+  Laptop
 } from 'lucide-react';
 
 export default function About({ setActiveTab }) {
@@ -248,6 +244,7 @@ export default function About({ setActiveTab }) {
                 <img 
                   src="/images/about/zahid-hussain-seo-full-stack-web-developer.webp" 
                   alt="Zahid Hussain - Full-Stack Web Developer and Technical SEO Specialist" 
+                  loading="lazy" decoding="async"
                   className="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.02]"
                   onError={(e) => {
                     if (e.target.src.indexOf('about-zahid') === -1) {
@@ -668,7 +665,6 @@ export default function About({ setActiveTab }) {
                   </p>
                 </div>
 
-                {proj.link ? (
                 <a 
                   href={proj.link}
                   target="_blank"
@@ -679,9 +675,6 @@ export default function About({ setActiveTab }) {
                   <span>View Live Website</span>
                   <ExternalLink size={13} className="ml-0.5" />
                 </a>
-                ) : (
-                <span className="w-full inline-flex items-center justify-center gap-2 bg-slate-100 text-slate-500 py-3 px-6 rounded-full text-xs font-bold tracking-wide">Project showcase — link on request</span>
-                )}
               </div>
             ))}
           </div>

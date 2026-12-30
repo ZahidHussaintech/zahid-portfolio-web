@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { 
   CornerDownRight, 
   ArrowRight, 
@@ -80,7 +80,7 @@ export default function Contact({ setActiveTab }) {
       } else {
         throw new Error(result.message || 'Submission failed');
       }
-    } catch (err) {
+    } catch {
       setStatus({
         submitting: false,
         success: false,
@@ -146,6 +146,7 @@ export default function Contact({ setActiveTab }) {
               <img 
                 src="/images/contact/zahid-hussain-contact-consultation.webp" 
                 alt="Zahid Hussain - Professional Web Developer and SEO Consultant"
+                loading="lazy" decoding="async"
                 className="w-full h-auto object-contain transition-transform duration-500 group-hover:scale-105"
                 onError={(e) => {
                   if (e.target.src.indexOf('/images/contact/') !== -1) {

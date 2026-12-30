@@ -1,4 +1,3 @@
-import React from 'react';
 import { Check, CornerDownRight, ArrowUpRight } from 'lucide-react';
 
 export default function WorkProcess({ setActiveTab }) {

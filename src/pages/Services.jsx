@@ -1,20 +1,14 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { 
   CornerDownRight, 
   ArrowRight, 
   CheckCircle2, 
   Code2, 
   Search, 
-  TrendingUp, 
   Layers, 
-  ShieldCheck, 
-  Database, 
   Globe2, 
-  Laptop, 
   Plus, 
   Minus, 
-  ExternalLink,
-  Cpu,
   Target,
   BarChart3,
   Briefcase
@@ -258,6 +252,7 @@ export default function Services({ setActiveTab }) {
               <img 
                 src="/images/services/full-stack-web-development-seo-services.webp" 
                 alt="Full-Stack Web Development and Technical SEO Services by Zahid Hussain"
+                loading="lazy" decoding="async"
                 className="w-full h-auto object-contain transition-transform duration-500 group-hover:scale-105"
                 onError={(e) => {
                   e.target.style.display = 'none';
@@ -574,6 +569,7 @@ export default function Services({ setActiveTab }) {
                 <img 
                   src="/portfolio/rose-garden-b2b-export-website-seo.webp" 
                   alt="Rose Garden Group B2B Export Platform by Zahid Hussain"
+                  loading="lazy" decoding="async"
                   className="w-full h-auto object-cover transition-transform duration-500 group-hover:scale-105"
                   onError={(e) => {
                     e.target.src = '/images/portfolio/rose-garden-b2b-export-website-seo.webp';

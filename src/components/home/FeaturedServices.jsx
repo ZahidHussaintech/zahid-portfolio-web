@@ -1,4 +1,3 @@
-import React from 'react';
 import { CornerDownRight, ArrowUpRight } from 'lucide-react';
 
 export default function FeaturedServices({ setActiveTab }) {

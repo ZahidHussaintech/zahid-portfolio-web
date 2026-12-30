@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Menu, X, CornerDownRight } from 'lucide-react';
 import { BLOG_SLUGS } from '../../data/blog.js';
 

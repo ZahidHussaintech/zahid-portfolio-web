@@ -1,5 +1,4 @@
-import React from 'react';
-import { Mail, MessageSquare, ArrowUp, ExternalLink } from 'lucide-react';
+import { MessageSquare, ArrowUp, ExternalLink } from 'lucide-react';
 
 export default function Footer({ setActiveTab }) {
   const directEmail = 'contact@zahidhussainofficial.com';

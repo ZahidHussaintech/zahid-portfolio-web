@@ -1,4 +1,3 @@
-import React from 'react';
 import { CornerDownRight } from 'lucide-react';
 
 export default function ProjectsFeedback() {
@@ -104,7 +103,6 @@ export default function ProjectsFeedback() {
               </div>
 
               {/* View Live Website Button */}
-              {card.siteUrl ? (
               <a
                 href={card.siteUrl}
                 target="_blank"
@@ -115,11 +113,6 @@ export default function ProjectsFeedback() {
                 <span>View Live Website</span>
                 <span className="ml-0.5">→</span>
               </a>
-              ) : (
-              <span className="w-full flex items-center justify-center gap-2 bg-slate-100 text-slate-500 py-3 px-6 rounded-full text-xs font-bold tracking-wide">
-                Project showcase — link on request
-              </span>
-              )}
             </div>
           ))}
         </div>

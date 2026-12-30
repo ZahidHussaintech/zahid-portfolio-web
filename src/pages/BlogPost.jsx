@@ -1,5 +1,7 @@
 import { useState } from 'react';
-import { Gauge, MousePointerClick, LayoutTemplate, CheckCircle2, CornerDownRight, Plus, Minus, ArrowRight, CalendarDays, Clock3 } from 'lucide-react';
+import { Gauge, MousePointerClick, LayoutTemplate, CheckCircle2, CornerDownRight, Plus, Minus, ArrowRight, CalendarDays, Clock3, Search, FileSearch, Wrench, Zap, Image, Server, MapPin, Star, Stethoscope } from 'lucide-react';
+
+const CARD_ICONS = { search: Search, fileSearch: FileSearch, wrench: Wrench, zap: Zap, image: Image, server: Server, mapPin: MapPin, star: Star, stethoscope: Stethoscope, gauge: Gauge };
 import { getPost } from '../data/blog.js';
 
 const METRICS = [
@@ -60,6 +62,32 @@ function Block({ block, setActiveTab }) {
       );
     case 'metrics':
       return <MetricsDiagram />;
+    case 'cards':
+      return (
+        <div className="my-10 grid grid-cols-1 sm:grid-cols-3 gap-4">
+          {block.items.map((c) => {
+            const Icon = CARD_ICONS[c.icon] || CheckCircle2;
+            return (
+              <div key={c.name} className="rounded-2xl bg-[#0b1322] text-white p-6 border border-slate-800">
+                <Icon size={26} className="text-[#f9570c]" aria-hidden="true" />
+                <div className="mt-4 font-serif font-black text-xl">{c.name}</div>
+                <div className="text-xs font-bold uppercase tracking-wider text-slate-400 mt-1">{c.label}</div>
+                <p className="mt-3 text-sm text-slate-300 leading-relaxed">{c.desc}</p>
+              </div>
+            );
+          })}
+        </div>
+      );
+    case 'links':
+      return (
+        <div className="my-8 flex flex-wrap gap-3">
+          {block.items.map((l) => (
+            <button key={l.tab} onClick={() => setActiveTab?.(l.tab)} className="inline-flex items-center gap-2 rounded-full border border-[#f9570c]/50 bg-orange-50 text-[#0b1322] px-5 py-2.5 text-sm font-bold hover:bg-orange-100 transition-colors cursor-pointer">
+              {l.label} <ArrowRight size={15} className="text-[#f9570c]" aria-hidden="true" />
+            </button>
+          ))}
+        </div>
+      );
     default:
       return <p className="my-5">{block.text}</p>;
   }
@@ -103,7 +131,7 @@ export default function BlogPost({ slug, setActiveTab }) {
       {/* Hero image */}
       <div className="px-4 sm:px-6">
         <figure className="max-w-3xl mx-auto -mt-0 pt-10">
-          <img src={post.heroImage} alt={post.heroAlt} className="w-full aspect-video object-cover rounded-2xl border border-slate-200" loading="eager" />
+          <img src={post.heroImage} alt={post.heroAlt} className="w-full aspect-video object-cover rounded-2xl border border-slate-200" loading="eager" fetchPriority="high" decoding="async" width="2048" height="1152" />
         </figure>
       </div>
 
@@ -156,7 +184,7 @@ export default function BlogPost({ slug, setActiveTab }) {
       {/* Author bio */}
       <section className="px-4 sm:px-6 pb-14">
         <div className="max-w-3xl mx-auto rounded-2xl bg-[#0b1322] text-white p-7 sm:p-9 flex flex-col sm:flex-row gap-6">
-          <img src="/images/zahid-profile.webp" alt="Zahid Hussain, technical SEO consultant and web developer in Karachi" className="w-20 h-20 rounded-2xl object-cover border border-slate-700 shrink-0" />
+          <img src="/images/zahid-profile.webp" alt="Zahid Hussain, technical SEO consultant and web developer in Karachi" className="w-20 h-20 rounded-2xl object-cover border border-slate-700 shrink-0" loading="lazy" decoding="async" width="80" height="80" />
           <div>
             <div className="text-[11px] font-bold uppercase tracking-widest text-[#f9570c]">About the author</div>
             <div className="mt-1.5 font-serif font-bold text-xl">Zahid Hussain</div>

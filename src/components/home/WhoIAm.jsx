@@ -1,4 +1,3 @@
-import React from 'react';
 import { Code2, Search, LineChart, CornerDownRight, CheckCircle2 } from 'lucide-react';
 
 export default function WhoIAm({ setActiveTab }) {
