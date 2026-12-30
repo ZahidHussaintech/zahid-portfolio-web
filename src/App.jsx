@@ -8,18 +8,21 @@ import Projects from './pages/Projects.jsx';
 import Services from './pages/Services.jsx';
 import Contact from './pages/Contact.jsx';
 import Blog from './pages/Blog.jsx';
+import BlogPost from './pages/BlogPost.jsx';
+import { BLOG_POSTS, BLOG_SLUGS, getPost } from './data/blog.js';
 import ServicePage from './pages/ServicePage.jsx';
 import NotFound from './pages/NotFound.jsx';
 import { SERVICES, HOME_FAQS } from './data/services.js';
 
 const SERVICE_SLUGS = Object.keys(SERVICES);
-const VALID_TABS = ['about', 'projects', 'services', 'contact', 'blog', ...SERVICE_SLUGS];
+const VALID_TABS = ['about', 'projects', 'services', 'contact', 'blog', ...SERVICE_SLUGS, ...BLOG_SLUGS];
 const TAB_PATHS = {
   home: '/', about: '/about', projects: '/projects', services: '/services',
   contact: '/contact', blog: '/blog',
   'technical-seo': '/services/technical-seo',
   'web-development': '/services/web-development',
   'core-web-vitals': '/services/core-web-vitals',
+  ...Object.fromEntries(BLOG_POSTS.map((post) => [post.slug, `/blog/${post.slug}`])),
 };
 
 function getTabFromPath(pathname) {
@@ -29,6 +32,10 @@ function getTabFromPath(pathname) {
   if (clean.startsWith('services/')) {
     const slug = clean.slice('services/'.length);
     if (SERVICE_SLUGS.includes(slug)) return slug;
+  }
+  if (clean.startsWith('blog/')) {
+    const slug = clean.slice('blog/'.length);
+    if (BLOG_SLUGS.includes(slug)) return slug;
   }
   return 'notfound';
 }
@@ -46,6 +53,10 @@ const SEO_DATA = {
   notfound: { title: 'Page Not Found | Zahid Hussain', desc: 'The page you are looking for does not exist or has moved.', keywords: '' },
 };
 
+for (const post of BLOG_POSTS) {
+  SEO_DATA[post.slug] = { title: post.seoTitle, desc: post.metaDescription, keywords: post.keywords };
+}
+
 function faqSchema(faqs) {
   return { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
 }
@@ -62,6 +73,17 @@ function pageSchema(tab) {
       { '@type': 'ListItem', position: 3, name: s.name, item: `https://zahidhussainofficial.com${TAB_PATHS[tab]}` },
     ] });
     graphs.push(faqSchema(s.faqs));
+  }
+  if (BLOG_SLUGS.includes(tab)) {
+    const post = getPost(tab);
+    const url = `https://zahidhussainofficial.com${TAB_PATHS[tab]}`;
+    graphs.push({ '@context': 'https://schema.org', '@type': 'Article', headline: post.title, description: post.metaDescription, image: `https://zahidhussainofficial.com${post.heroImage}`, datePublished: post.datePublished, dateModified: post.datePublished, author: { '@id': 'https://zahidhussainofficial.com/#person' }, publisher: { '@id': 'https://zahidhussainofficial.com/#person' }, mainEntityOfPage: url, url });
+    graphs.push({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://zahidhussainofficial.com/' },
+      { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://zahidhussainofficial.com/blog' },
+      { '@type': 'ListItem', position: 3, name: post.title, item: url },
+    ] });
+    graphs.push(faqSchema(post.faqs));
   }
   return graphs;
 }
@@ -119,6 +141,7 @@ export default function App() {
           {activeTab === 'services' && <Services setActiveTab={setActiveTab} />}
           {activeTab === 'contact' && <Contact setActiveTab={setActiveTab} />}
           {activeTab === 'blog' && <Blog setActiveTab={setActiveTab} />}
+          {BLOG_SLUGS.includes(activeTab) && <BlogPost slug={activeTab} setActiveTab={setActiveTab} />}
           {SERVICE_SLUGS.includes(activeTab) && <ServicePage slug={activeTab} setActiveTab={setActiveTab} />}
           {activeTab === 'notfound' && <NotFound setActiveTab={setActiveTab} />}
         </main>

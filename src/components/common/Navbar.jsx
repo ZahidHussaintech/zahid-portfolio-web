@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Menu, X, CornerDownRight } from 'lucide-react';
+import { BLOG_SLUGS } from '../../data/blog.js';
 
 export default function Navbar({ activeTab, setActiveTab }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -13,7 +14,8 @@ export default function Navbar({ activeTab, setActiveTab }) {
       { id: 'web-development', label: 'Web Development' },
       { id: 'core-web-vitals', label: 'Core Web Vitals' },
     ] },
-    { id: 'blog', label: 'SEO Tools', isExternal: true, url: 'https://biztools.zahidhussainofficial.com/' },
+    { id: 'blog', label: 'Blog' },
+    { id: 'seo-tools', label: 'SEO Tools', isExternal: true, url: 'https://biztools.zahidhussainofficial.com/' },
     { id: 'audit-saas', label: 'SEO Audit App', isExternal: true, url: 'https://app.zahidhussainofficial.com/' },
     { id: 'contact', label: 'Contact' },
   ];
@@ -56,7 +58,7 @@ export default function Navbar({ activeTab, setActiveTab }) {
                   href={item.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-4 py-2 rounded-full text-xs font-bold text-slate-300 hover:text-white hover:bg-white/5 transition-all duration-200 inline-flex items-center gap-1"
+                  className="px-2.5 lg:px-4 py-2 rounded-full text-xs font-bold text-slate-300 hover:text-white hover:bg-white/5 transition-all duration-200 inline-flex items-center gap-1"
                 >
                   <span>{item.label}</span>
                   <span className="text-[10px] text-[#f9570c]">↗</span>
@@ -64,11 +66,11 @@ export default function Navbar({ activeTab, setActiveTab }) {
               );
             }
 
-            const isActive = activeTab === item.id || item.children?.some((c) => c.id === activeTab);
+            const isActive = activeTab === item.id || item.children?.some((c) => c.id === activeTab) || (item.id === 'blog' && BLOG_SLUGS.includes(activeTab));
             const button = (
               <button
                 onClick={() => handleNavClick(item.id)}
-                className={`px-4 py-2 rounded-full text-xs font-bold transition-all duration-200 cursor-pointer ${
+                className={`px-2.5 lg:px-4 py-2 rounded-full text-xs font-bold transition-all duration-200 cursor-pointer ${
                   isActive
                     ? 'text-[#f9570c] bg-white/5 font-extrabold shadow-sm'
                     : 'text-slate-300 hover:text-white hover:bg-white/5'
@@ -149,7 +151,7 @@ export default function Navbar({ activeTab, setActiveTab }) {
                 <button
                   onClick={() => handleNavClick(item.id)}
                   className={`text-left py-2 text-sm font-semibold transition-colors cursor-pointer ${
-                    activeTab === item.id ? 'text-[#f9570c] font-bold' : 'text-slate-300 hover:text-white'
+                    activeTab === item.id || (item.id === 'blog' && BLOG_SLUGS.includes(activeTab)) ? 'text-[#f9570c] font-bold' : 'text-slate-300 hover:text-white'
                   }`}
                 >
                   {item.label}
