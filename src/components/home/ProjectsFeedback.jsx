@@ -26,7 +26,7 @@ export default function ProjectsFeedback() {
       quote: 'B2B agricultural commodity export showcase engineered on React & Netlify. Optimized for machine-cleaned sesame seeds, flaxseeds, and organic dates with high-conversion FOB inquiry funnels.',
       clientName: 'Sindhuparas Agro',
       clientRole: 'LIVE PRODUCTION • B2B SHOWCASE',
-      siteUrl: null,
+      siteUrl: 'https://sindhuparas.netlify.app/',
       logo: (
         <div className="w-12 h-12 rounded-full bg-amber-500/10 border border-amber-500/30 flex items-center justify-center font-bold text-amber-400">
           <span className="text-sm font-serif">S</span>
@@ -41,7 +41,7 @@ export default function ProjectsFeedback() {
       quote: 'My personal portfolio platform engineered to showcase custom full-stack MERN web applications, Cisco data analytics pipelines, enterprise cybersecurity standards, and organic search visibility.',
       clientName: 'Zahid Hussain',
       clientRole: 'PERSONAL BRAND • FULL-STACK & SEO',
-      siteUrl: null,
+      siteUrl: 'https://zahidhussainofficial.com/portfolio/',
       logo: (
         <div className="w-12 h-12 rounded-full bg-white shadow-md border border-slate-200 flex items-center justify-center font-bold text-[#f9570c]">
           <span className="text-xs font-mono font-black">&lt;ZH/&gt;</span>
@@ -103,7 +103,7 @@ export default function ProjectsFeedback() {
                 </div>
               </div>
 
-              {/* View Live Website Button (only real client domain) */}
+              {/* View Live Website Button */}
               {card.siteUrl ? (
               <a
                 href={card.siteUrl}

@@ -58,7 +58,7 @@ export default function FeaturedPortfolio({ setActiveTab }) {
       description: 'Engineered a modern, high-speed B2B commodity export showcase portal for machine-cleaned 99/1 & 99.5% purity natural white sesame seeds, omega-rich flaxseed, and premium Pakistani organic dates. Built on React and Tailwind CSS with edge hosting on Netlify for fast edge-hosted performance, high-speed FOB/CIF quotation funnels, and buyer inquiry generation.',
       image: '/images/mockups/Sindhu-Paras-Mockup.webp',
       fallback: '/images/portfolio/sindhuparas-b2b-sesame-seeds-dates-export.webp',
-      liveUrl: null,
+      liveUrl: 'https://sindhuparas.netlify.app/',
       details: [
         {
           label: 'Commodities Line',
@@ -105,7 +105,7 @@ export default function FeaturedPortfolio({ setActiveTab }) {
       description: 'Engineered an enterprise-grade dark telemetry digital showcase highlighting full-stack MERN engineering, Cisco-certified data analytics pipelines, and mission-critical network security standards. Designed to demonstrate scalable backend services, RESTful APIs, and technical consulting authority.',
       image: '/images/mockups/Portfolio-Mockup.webp',
       fallback: '/images/portfolio/zahid-hussain-full-stack-mern-cisco-portfolio.webp',
-      liveUrl: null,
+      liveUrl: 'https://zahidhussainofficial.com/portfolio/',
       details: [
         {
           label: 'Core Pillars',
@@ -187,13 +187,13 @@ export default function FeaturedPortfolio({ setActiveTab }) {
             <article key={index} className="flex flex-col items-center">
               
               {/* Project Image Mockup Card */}
-              <div className="w-full max-w-4xl rounded-[28px] overflow-hidden bg-slate-100 border border-slate-200/80 shadow-xl group cursor-pointer relative">
+              <div className="w-full max-w-4xl aspect-video rounded-[28px] overflow-hidden bg-[#0b1322] border border-slate-200/80 shadow-xl group cursor-pointer relative">
                 <img
                   src={project.image}
                   alt={`${project.title} by Zahid Hussain`}
                   loading="lazy"
                   decoding="async"
-                  className="w-full h-auto object-cover transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+                  className="w-full h-full object-contain"
                   onError={(e) => {
                     if (e.target.src.indexOf(project.fallback) === -1) {
                       e.target.src = project.fallback;
@@ -202,7 +202,7 @@ export default function FeaturedPortfolio({ setActiveTab }) {
                 />
               </div>
 
-              {/* View Live Project Button (only real client domain) */}
+              {/* View Live Project Button */}
               {project.liveUrl && (
               <div className="mt-7">
                 <a

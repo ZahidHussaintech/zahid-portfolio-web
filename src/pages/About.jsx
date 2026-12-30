@@ -187,14 +187,14 @@ export default function About({ setActiveTab }) {
       title: 'Sindhuparas Agro',
       label: 'PRODUCTION • B2B COMMODITY PORTAL',
       desc: 'Ultra-fast React & Netlify B2B showcase for machine-cleaned sesame seeds, flaxseed, and organic dates with high-speed inquiry funnels.',
-      link: null
+      link: 'https://sindhuparas.netlify.app/'
     },
     {
       num: 'Project 3',
       title: 'Zahid Hussain Portfolio',
       label: 'PERSONAL BRAND • FULL-STACK & DATA',
       desc: 'High-performance engineering platform demonstrating full-stack MERN architecture, Cisco Data Analytics telemetry, and enterprise cybersecurity standards.',
-      link: null
+      link: 'https://zahidhussainofficial.com/portfolio/'
     }
   ];
 

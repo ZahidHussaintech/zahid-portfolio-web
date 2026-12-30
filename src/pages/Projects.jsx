@@ -40,7 +40,7 @@ export default function Projects({ setActiveTab }) {
       stack: 'React • Node.js • Technical SEO',
       image: '/images/mockups/RankReady-Mockup.webp',
       fallback: '/images/mockups/RankReady-Mockup.webp',
-      link: null
+      link: 'https://app.zahidhussainofficial.com/'
     },
     {
       id: 'clinicflow',
@@ -51,7 +51,7 @@ export default function Projects({ setActiveTab }) {
       stack: 'React • PWA • Healthcare',
       image: '/images/mockups/ClinicFlow-PK-Mockup.webp',
       fallback: '/images/mockups/ClinicFlow-PK-Mockup.webp',
-      link: null
+      link: 'https://clinic.zahidhussainofficial.com/'
     },
     {
       id: 'biztools',
@@ -62,7 +62,7 @@ export default function Projects({ setActiveTab }) {
       stack: 'React • SEO Tools • Calculators',
       image: '/images/mockups/BizTools-Studio-Mockup.webp',
       fallback: '/images/mockups/BizTools-Studio-Mockup.webp',
-      link: null
+      link: 'https://biztools.zahidhussainofficial.com/'
     },
     {
       id: 'rose-garden',
@@ -84,7 +84,7 @@ export default function Projects({ setActiveTab }) {
       stack: 'React • Tailwind CSS • Netlify • B2B SEO',
       image: '/images/portfolio/sindhuparas-b2b-sesame-seeds-dates-export.webp',
       fallback: '/images/portfolio/sindhuparas-b2b-sesame-seeds-dates-export.webp',
-      link: null
+      link: 'https://sindhuparas.netlify.app/'
     },
     {
       id: 'zahid-portfolio',
@@ -95,7 +95,7 @@ export default function Projects({ setActiveTab }) {
       stack: 'React • Node.js • Cisco Analytics • SEO',
       image: '/images/portfolio/zahid-hussain-full-stack-mern-cisco-portfolio.webp',
       fallback: '/images/portfolio/zahid-hussain-full-stack-mern-cisco-portfolio.webp',
-      link: null
+      link: 'https://zahidhussainofficial.com/portfolio/'
     },
   ];
 
@@ -403,11 +403,11 @@ export default function Projects({ setActiveTab }) {
                 key={idx}
                 className="bg-white border border-slate-200 rounded-[28px] overflow-hidden flex flex-col justify-between hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 group shadow-sm"
               >
-                <div className="w-full h-64 sm:h-72 overflow-hidden bg-slate-100 relative">
+                <div className={`w-full aspect-video overflow-hidden relative ${card.image.includes('/mockups/') ? 'bg-[#0b1322]' : 'bg-slate-100'}`}>
                   <img 
                     src={card.image} 
                     alt={`${card.title} project by Zahid Hussain`}
-                    className="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-105"
+                    className={`w-full h-full transition-transform duration-500 ease-out group-hover:scale-105 ${card.image.includes('/mockups/') ? 'object-contain' : 'object-cover object-top'}`}
                     onError={(e) => {
                       if (e.target.src.indexOf(card.fallback) === -1) {
                         e.target.src = card.fallback;
