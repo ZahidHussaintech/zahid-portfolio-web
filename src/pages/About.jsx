@@ -115,7 +115,7 @@ export default function About({ setActiveTab }) {
       title: 'Technical SEO & Analytics',
       skills: [
         'Google Search Console Indexing',
-        'Core Web Vitals & PageSpeed 95+',
+        'Core Web Vitals & PageSpeed optimization',
         'High-Intent Keyword Architecture',
         'Google Analytics 4 & Conversion Setup',
         'On-Page Schema & Metadata Strategy',
@@ -179,7 +179,7 @@ export default function About({ setActiveTab }) {
       num: 'Project 1',
       title: 'Rose Garden Group',
       label: 'CLIENT PROJECT • B2B EXPORTER',
-      desc: 'Official corporate B2B platform for a leading agricultural commodity exporter. Engineered for global buyer trust, international SEO, and direct quotation leads.',
+      desc: 'Official corporate B2B platform for an agricultural commodity exporter. Engineered for global buyer trust, international SEO, and direct quotation leads.',
       link: 'https://rosegardengroup.pk/'
     },
     {
@@ -187,14 +187,14 @@ export default function About({ setActiveTab }) {
       title: 'Sindhuparas Agro',
       label: 'PRODUCTION • B2B COMMODITY PORTAL',
       desc: 'Ultra-fast React & Netlify B2B showcase for machine-cleaned sesame seeds, flaxseed, and organic dates with high-speed inquiry funnels.',
-      link: 'https://sindhuparas.netlify.app/'
+      link: null
     },
     {
       num: 'Project 3',
       title: 'Zahid Hussain Portfolio',
       label: 'PERSONAL BRAND • FULL-STACK & DATA',
       desc: 'High-performance engineering platform demonstrating full-stack MERN architecture, Cisco Data Analytics telemetry, and enterprise cybersecurity standards.',
-      link: 'https://zahidhussainofficial.com/portfolio/'
+      link: null
     }
   ];
 
@@ -207,7 +207,7 @@ export default function About({ setActiveTab }) {
     },
     {
       title: 'Detail & Performance Oriented',
-      desc: 'Obsessed with clean code architecture, 95+ Core Web Vitals, semantic SEO structure, and zero downtime.',
+      desc: 'Obsessed with clean code architecture, Core Web Vitals optimisation, semantic SEO structure, and zero downtime.',
       icon: <Search size={22} className="text-[#f9570c]" />
     },
     {
@@ -643,7 +643,7 @@ export default function About({ setActiveTab }) {
               A Few Projects I’m Proud Of
             </h2>
             <p className="mt-4 text-xs sm:text-sm text-slate-600 max-w-2xl mx-auto leading-relaxed font-sans">
-              Real websites and digital projects demonstrating clean architecture, SEO dominance, and commercial lead generation.
+              Real websites and digital projects demonstrating clean architecture, SEO structure, and commercial lead generation.
             </p>
           </div>
 
@@ -668,6 +668,7 @@ export default function About({ setActiveTab }) {
                   </p>
                 </div>
 
+                {proj.link ? (
                 <a 
                   href={proj.link}
                   target="_blank"
@@ -678,6 +679,9 @@ export default function About({ setActiveTab }) {
                   <span>View Live Website</span>
                   <ExternalLink size={13} className="ml-0.5" />
                 </a>
+                ) : (
+                <span className="w-full inline-flex items-center justify-center gap-2 bg-slate-100 text-slate-500 py-3 px-6 rounded-full text-xs font-bold tracking-wide">Project showcase — link on request</span>
+                )}
               </div>
             ))}
           </div>

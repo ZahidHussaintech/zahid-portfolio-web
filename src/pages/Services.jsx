@@ -28,11 +28,11 @@ export default function Services({ setActiveTab }) {
   const helpPillars = [
     {
       title: 'Full-Stack Software & Web Apps',
-      desc: 'Building bespoke, zero-vulnerability React.js & Node.js web applications, dynamic admin dashboards, and high-throughput REST APIs designed for 99.9% uptime.'
+      desc: 'Building bespoke, zero-vulnerability React.js & Node.js web applications, dynamic admin dashboards, and high-throughput REST APIs designed for reliable uptime.'
     },
     {
       title: 'Technical SEO & Search Dominance',
-      desc: 'Engineering keyword-mapped semantic structures, JSON-LD schemas, and PageSpeed 95+ Core Web Vitals to systematically rank for high-intent queries on Google.'
+      desc: 'Engineering keyword-mapped semantic structures, JSON-LD schemas, and Core Web Vitals optimisation to systematically rank for high-intent queries on Google.'
     },
     {
       title: 'B2B Global Trade & Export Portals',
@@ -56,7 +56,7 @@ export default function Services({ setActiveTab }) {
         'MongoDB & MySQL Schemas',
         'Netlify Edge CDN Deployment'
       ],
-      actionText: 'Discuss Web App'
+      actionText: 'View Web Development', tab: 'web-development'
     },
     {
       icon: <Search size={26} className="text-[#f9570c]" />,
@@ -64,11 +64,11 @@ export default function Services({ setActiveTab }) {
       desc: 'Elevate organic search visibility, fix indexing bottlenecks, and outrank competitors on Google Search Console.',
       checklist: [
         'Search Console & Crawl Audits',
-        'Core Web Vitals Speed (95+)',
+        'Core Web Vitals optimisation',
         'High-Intent Keyword Architecture',
         'Rich Structured Data (Schema)'
       ],
-      actionText: 'Request SEO Audit'
+      actionText: 'View Technical SEO', tab: 'technical-seo'
     },
     {
       icon: <Layers size={26} className="text-[#f9570c]" />,
@@ -80,7 +80,7 @@ export default function Services({ setActiveTab }) {
         'Advanced Security Hardening',
         'Seamless Content Management'
       ],
-      actionText: 'Build WordPress Site'
+      actionText: 'View Web Development', tab: 'web-development'
     },
     {
       icon: <Target size={26} className="text-[#f9570c]" />,
@@ -366,7 +366,7 @@ export default function Services({ setActiveTab }) {
                 <div className="mt-8 pt-4">
                   <button
                     onClick={() => {
-                      setActiveTab?.('contact');
+                      setActiveTab?.(service.tab || 'contact');
                       window.scrollTo({ top: 0, behavior: 'smooth' });
                     }}
                     className="w-full flex items-center justify-center gap-1.5 bg-[#f9570c] hover:bg-[#e04a05] text-white py-2.5 px-6 rounded-full text-xs font-bold tracking-wide shadow-md shadow-orange-950/20 transition-all hover:scale-[1.02] active:scale-95 cursor-pointer"
@@ -414,10 +414,10 @@ export default function Services({ setActiveTab }) {
 
           <div className="lg:col-span-7 space-y-4">
             {[
-              { num: '01', title: 'Increase Organic Search Visibility', desc: 'Secure prominent top rankings on Google Search Console for keywords your customers actively search for.' },
+              { num: '01', title: 'Increase Organic Search Visibility', desc: 'Improve visibility on Google for keywords your customers actively search for.' },
               { num: '02', title: 'Generate Qualified Inbound Leads', desc: 'Build clear inquiry channels, FOB quote desks, and high-converting landing pages that transform traffic into sales.' },
               { num: '03', title: 'Modernize Web Presence & UX', desc: 'Replace slow, outdated websites with ultra-fast, mobile-responsive custom React or secure WordPress platforms.' },
-              { num: '04', title: 'Build Long-Term Sustainable Growth', desc: 'Implement Cisco-certified data analytics tracking to continuously test, measure, and scale what works.' }
+              { num: '04', title: 'Build Long-Term Sustainable Growth', desc: 'Implement data analytics tracking to continuously test, measure, and scale what works.' }
             ].map((step, sIdx) => (
               <div 
                 key={sIdx}
@@ -460,7 +460,7 @@ export default function Services({ setActiveTab }) {
             {[
               { num: '01', title: 'Discover & Audit', desc: 'Analyze commercial objectives, existing technical debt, competitor organic footprint, and audience intent.' },
               { num: '02', title: 'Plan & Architect', desc: 'Define tech stack (Custom MERN vs WordPress), UI design wireframes, keyword schema, and conversion funnels.' },
-              { num: '03', title: 'Engineer & Launch', desc: 'Develop clean, scalable code, optimize Core Web Vitals to 95+, configure database/APIs, and execute QA testing.' },
+              { num: '03', title: 'Engineer & Launch', desc: 'Develop clean, scalable code, optimise Core Web Vitals, configure database/APIs, and execute QA testing.' },
               { num: '04', title: 'Measure & Scale', desc: 'Track telemetry in GA4, monitor Search Console indexing, adjust PPC campaign bidding, and drive continuous ROI.' }
             ].map((pStep, pIdx) => (
               <div 

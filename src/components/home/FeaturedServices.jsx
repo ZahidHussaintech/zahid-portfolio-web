@@ -5,22 +5,22 @@ export default function FeaturedServices({ setActiveTab }) {
   const services = [
     {
       number: '1.',
-      title: 'SEO Services',
+      title: 'Technical SEO Services', tab: 'technical-seo',
       description: 'Improve your Google rankings, increase organic traffic, and attract customers actively searching for your products and services.',
     },
     {
       number: '2.',
-      title: 'WordPress & Custom Web Development',
+      title: 'WordPress & Custom Web Development', tab: 'web-development',
       description: 'Build fast, responsive, and SEO-friendly WordPress websites and modern React apps designed to convert visitors into customers.',
     },
     {
       number: '3.',
-      title: 'Google Ads Management',
-      description: 'Launch high-performing Google Ads campaigns that generate quality leads while maximizing your advertising budget.',
+      title: 'Core Web Vitals Fix', tab: 'core-web-vitals',
+      description: 'Fix LCP, INP and CLS bottlenecks so pages load fast, respond quickly, and stop losing enquiries.',
     },
     {
       number: '4.',
-      title: 'Technical SEO & Website Optimization',
+      title: 'All Services', tab: 'services',
       description: 'Improve website speed, Core Web Vitals, mobile usability, and technical performance for better rankings and user experience.',
     },
   ];
@@ -69,6 +69,7 @@ export default function FeaturedServices({ setActiveTab }) {
           {services.map((service, idx) => (
             <div
               key={idx}
+              onClick={() => setActiveTab?.(service.tab || 'services')}
               className="group py-8 sm:py-9 border-b border-slate-800 hover:border-[#f9570c] transition-colors duration-300 cursor-pointer flex flex-col justify-start"
             >
               {/* Service Title with Number */}

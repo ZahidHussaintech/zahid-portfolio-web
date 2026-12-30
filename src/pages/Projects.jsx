@@ -38,7 +38,7 @@ export default function Projects({ setActiveTab }) {
       title: 'Rose Garden Group',
       description: 'Digital marketing, SEO indexing, and online presence development for a premier sesame seeds and food commodities exporter.',
       stack: 'WordPress • SEO • B2B Marketing',
-      image: '/images/projects/rose-garden-b2b-export-card.webp',
+      image: '/images/mockups/Rose-Garden-Group-Mockup.webp',
       fallback: '/portfolio/rose-garden-b2b-export-website-seo.webp',
       link: 'https://rosegardengroup.pk/'
     },
@@ -49,9 +49,9 @@ export default function Projects({ setActiveTab }) {
       title: 'Sindhuparas Agro Export',
       description: 'High-speed B2B commodity portal engineered for machine-cleaned sesame seeds, flaxseed, and organic Pakistani dates with FOB inquiry funnels.',
       stack: 'React • Tailwind CSS • Netlify • B2B SEO',
-      image: '/images/projects/sindhuparas-dates-seeds-export-card.webp',
+      image: '/images/mockups/Sindhu-Paras-Mockup.webp',
       fallback: '/portfolio/sindhuparas-b2b-sesame-seeds-dates-export.webp',
-      link: 'https://sindhuparas.netlify.app/'
+      link: null
     },
     {
       id: 'zahid-portfolio',
@@ -60,9 +60,42 @@ export default function Projects({ setActiveTab }) {
       title: 'Zahid Hussain Portfolio',
       description: 'Enterprise telemetry showcase highlighting full-stack MERN engineering, Cisco Data Analytics pipelines, and technical network security standards.',
       stack: 'React • Node.js • Cisco Analytics • SEO',
-      image: '/images/projects/zahid-hussain-mern-seo-card.webp',
+      image: '/images/mockups/Portfolio-Mockup.webp',
       fallback: '/portfolio/zahid-hussain-full-stack-mern-cisco-portfolio.webp',
-      link: 'https://zahidhussainofficial.com/portfolio/'
+      link: null
+    },
+    {
+      id: 'rankready',
+      categoryType: 'fullstack',
+      categoryBadge: 'Category: Technical SEO SaaS',
+      title: 'RankReady Audit Suite',
+      description: 'Automated technical SEO audits, Core Web Vitals checks and branded client reports for agencies in the UK, US, UAE and Canada.',
+      stack: 'React • Node.js • Technical SEO',
+      image: '/images/mockups/RankReady-Mockup.webp',
+      fallback: '/images/mockups/RankReady-Mockup.webp',
+      link: null
+    },
+    {
+      id: 'clinicflow',
+      categoryType: 'fullstack',
+      categoryBadge: 'Category: Clinic Management System',
+      title: 'ClinicFlow PK',
+      description: 'Digital parchi, instant patient history and nightly cash closing for neighborhood clinics — works offline on one phone.',
+      stack: 'React • PWA • Healthcare',
+      image: '/images/mockups/ClinicFlow-PK-Mockup.webp',
+      fallback: '/images/mockups/ClinicFlow-PK-Mockup.webp',
+      link: null
+    },
+    {
+      id: 'biztools',
+      categoryType: 'wordpress-seo',
+      categoryBadge: 'Category: Free SEO Tools',
+      title: 'BizTools Studio',
+      description: 'Practical marketing, SEO and WordPress browser tools and calculators — without monthly subscription bloat.',
+      stack: 'React • SEO Tools • Calculators',
+      image: '/images/mockups/BizTools-Studio-Mockup.webp',
+      fallback: '/images/mockups/BizTools-Studio-Mockup.webp',
+      link: null
     }
   ];
 
@@ -403,6 +436,7 @@ export default function Projects({ setActiveTab }) {
                       {card.stack}
                     </p>
 
+                    {card.link ? (
                     <a 
                       href={card.link}
                       target="_blank"
@@ -412,6 +446,9 @@ export default function Projects({ setActiveTab }) {
                       <span>View Project</span>
                       <span>→</span>
                     </a>
+                    ) : (
+                    <span className="inline-flex items-center justify-center gap-2 bg-slate-100 text-slate-500 py-3 px-8 rounded-full text-xs font-bold tracking-wide w-full sm:w-auto">Project showcase — link on request</span>
+                    )}
                   </div>
                 </div>
 
@@ -438,7 +475,7 @@ export default function Projects({ setActiveTab }) {
               Rose Garden Group
             </h2>
             <p className="mt-4 text-xs sm:text-sm text-slate-600 max-w-xl mx-auto leading-relaxed font-sans">
-              Building a stronger digital presence and verified inquiry pipeline for an international B2B exporter.
+              Building a stronger digital presence and inquiry pipeline for an international B2B exporter.
             </p>
           </div>
 

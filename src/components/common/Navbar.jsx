@@ -8,9 +8,12 @@ export default function Navbar({ activeTab, setActiveTab }) {
     { id: 'home', label: 'Home' },
     { id: 'about', label: 'About' },
     { id: 'projects', label: 'Projects' },
-    { id: 'services', label: 'Services' },
-    { id: 'blog', label: 'SEO Tools', isExternal: true, url: 'https://biztools.zahidhussainofficial.com/' },
-    { id: 'audit-saas', label: 'SEO Audit App', isExternal: true, url: 'https://app.zahidhussainofficial.com/' },
+    { id: 'services', label: 'Services', children: [
+      { id: 'technical-seo', label: 'Technical SEO' },
+      { id: 'web-development', label: 'Web Development' },
+      { id: 'core-web-vitals', label: 'Core Web Vitals' },
+    ] },
+    { id: 'blog', label: 'Blog' },
     { id: 'contact', label: 'Contact' },
   ];
 
@@ -60,10 +63,9 @@ export default function Navbar({ activeTab, setActiveTab }) {
               );
             }
 
-            const isActive = activeTab === item.id;
-            return (
+            const isActive = activeTab === item.id || item.children?.some((c) => c.id === activeTab);
+            const button = (
               <button
-                key={item.id}
                 onClick={() => handleNavClick(item.id)}
                 className={`px-4 py-2 rounded-full text-xs font-bold transition-all duration-200 cursor-pointer ${
                   isActive
@@ -71,8 +73,29 @@ export default function Navbar({ activeTab, setActiveTab }) {
                     : 'text-slate-300 hover:text-white hover:bg-white/5'
                 }`}
               >
-                {item.label}
+                {item.label}{item.children ? ' ▾' : ''}
               </button>
+            );
+            if (!item.children) return <span key={item.id}>{button}</span>;
+            return (
+              <span key={item.id} className="relative group">
+                {button}
+                <span className="absolute left-1/2 -translate-x-1/2 top-full pt-3 hidden group-hover:block z-50">
+                  <span className="flex flex-col min-w-[190px] rounded-2xl border border-slate-800 bg-[#131d2e] shadow-2xl p-2">
+                    {item.children.map((child) => (
+                      <button
+                        key={child.id}
+                        onClick={() => handleNavClick(child.id)}
+                        className={`text-left px-4 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                          activeTab === child.id ? 'text-[#f9570c] bg-white/5' : 'text-slate-300 hover:text-white hover:bg-white/5'
+                        }`}
+                      >
+                        {child.label}
+                      </button>
+                    ))}
+                  </span>
+                </span>
+              </span>
             );
           })}
         </nav>
@@ -121,15 +144,27 @@ export default function Navbar({ activeTab, setActiveTab }) {
             }
 
             return (
-              <button
-                key={item.id}
-                onClick={() => handleNavClick(item.id)}
-                className={`text-left py-2 text-sm font-semibold transition-colors cursor-pointer ${
-                  activeTab === item.id ? 'text-[#f9570c] font-bold' : 'text-slate-300 hover:text-white'
-                }`}
-              >
-                {item.label}
-              </button>
+              <span key={item.id} className="flex flex-col">
+                <button
+                  onClick={() => handleNavClick(item.id)}
+                  className={`text-left py-2 text-sm font-semibold transition-colors cursor-pointer ${
+                    activeTab === item.id ? 'text-[#f9570c] font-bold' : 'text-slate-300 hover:text-white'
+                  }`}
+                >
+                  {item.label}
+                </button>
+                {item.children?.map((child) => (
+                  <button
+                    key={child.id}
+                    onClick={() => handleNavClick(child.id)}
+                    className={`text-left py-1.5 pl-5 text-sm font-semibold transition-colors cursor-pointer ${
+                      activeTab === child.id ? 'text-[#f9570c] font-bold' : 'text-slate-400 hover:text-white'
+                    }`}
+                  >
+                    {child.label}
+                  </button>
+                ))}
+              </span>
             );
           })}
           <div className="pt-3 border-t border-slate-800 mt-2">

@@ -1,2 +1,12 @@
-/portfolio/*   /portfolio/index.html   200
-/*             /index.html             200
+/services/seo                  /services/technical-seo   301
+/services/seo/                 /services/technical-seo   301
+/services/ecommerce-development  /services/web-development 301
+/services/ecommerce-development/ /services/web-development 301
+/services/meta-ads             /services                 301
+/services/meta-ads/            /services                 301
+/services/google-ads           /services                 301
+/services/google-ads/          /services                 301
+/services/branding             /services                 301
+/services/branding/            /services                 301
+/portfolio/*                   /portfolio/index.html     200
+/*                             /index.html               200

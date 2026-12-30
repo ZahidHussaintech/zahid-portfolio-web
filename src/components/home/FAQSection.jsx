@@ -1,35 +1,11 @@
 import React, { useState } from 'react';
 import { CornerDownRight, Plus, Minus } from 'lucide-react';
+import { HOME_FAQS } from '../../data/services.js';
 
 export default function FAQSection({ setActiveTab }) {
   const [openIndex, setOpenIndex] = useState(0); // Pehla question open by default
 
-  const faqs = [
-    {
-      q: 'Do you build custom full-stack web applications as well as WordPress sites?',
-      a: 'Yes, absolutely. I develop high-performance custom web applications using the MERN stack (React, Node.js, Express, MongoDB/MySQL) for clients requiring custom workflows, dynamic dashboards, and zero-vulnerability speed. For content-focused business sites and e-commerce, I engineer optimized, secure, and fast WordPress & WooCommerce architectures.'
-    },
-    {
-      q: 'What full-stack digital marketing and web engineering services do you provide?',
-      a: 'I provide end-to-end digital solutions: Custom React/Node.js web development, WordPress CMS engineering, Technical & On-Page SEO (improving Google Search Console visibility), Core Web Vitals optimization, Google Ads PPC management, and GA4 conversion tracking setup.'
-    },
-    {
-      q: 'How do you ensure websites are ultra-fast, secure, and protected against crashes?',
-      a: 'Every custom React build is compiled using modern bundlers, deployed on edge CDN architectures (such as Netlify) with automated CI/CD, and safeguarded with client-side Error Boundaries. This ensures instantaneous page loads, zero attack surface for database injection, and 99.9% uptime.'
-    },
-    {
-      q: 'Do you work with international B2B clients and exporters?',
-      a: 'Yes, a significant portion of my portfolio involves international B2B businesses, commodity exporters (such as agricultural commodities, organic dates, and sesame seeds), and global service providers across the USA, UK, Europe, and the Middle East. I implement international SEO and multi-market lead generation funnels.'
-    },
-    {
-      q: 'Do you provide ongoing technical SEO and performance maintenance after launch?',
-      a: 'Yes. Beyond initial deployment, I offer continuous monitoring for Core Web Vitals, keyword ranking progression, Google Search Console indexing health, and ongoing speed optimization to ensure sustainable search growth.'
-    },
-    {
-      q: 'How can we get started and discuss a project?',
-      a: 'You can easily schedule a consultation or reach out via direct email or the contact section. We will discuss your technical requirements, target audience, conversion goals, and lay out an actionable roadmap for your business.'
-    }
-  ];
+  const faqs = HOME_FAQS;
 
   const toggleFAQ = (idx) => {
     setOpenIndex(openIndex === idx ? -1 : idx);

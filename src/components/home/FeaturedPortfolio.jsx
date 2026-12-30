@@ -7,8 +7,8 @@ export default function FeaturedPortfolio({ setActiveTab }) {
       id: 'PROJECT 1',
       title: 'Rose Garden Group — B2B Agricultural Export Platform',
       category: 'Corporate B2B Website • Technical SEO • UI/UX • Global Export Growth',
-      description: 'Designed and optimized the official B2B export platform for Rose Garden Group, a leading Pakistan-based exporter of natural sesame seeds, organic dates, and agricultural commodities. Engineered for international buyer trust, fast Core Web Vitals, and organic global inquiry generation.',
-      image: '/portfolio/rose-garden-b2b-export-website-seo.webp',
+      description: 'Designed and optimized the official B2B export platform for Rose Garden Group, a Pakistan-based exporter of natural sesame seeds, organic dates, and agricultural commodities. Engineered for international buyer trust, fast Core Web Vitals, and organic global inquiry generation.',
+      image: '/images/mockups/Rose-Garden-Group-Mockup.webp',
       fallback: '/images/portfolio/rose-garden-b2b-export-website-seo.webp',
       liveUrl: 'https://rosegardengroup.pk/',
       details: [
@@ -55,10 +55,10 @@ export default function FeaturedPortfolio({ setActiveTab }) {
       id: 'PROJECT 2',
       title: 'Sindhuparas — Agro Commodities Export Showcase',
       category: 'Custom React Web • B2B Export Line • Machine-Cleaned Seeds & Organic Dates',
-      description: 'Engineered a modern, high-speed B2B commodity export showcase portal for machine-cleaned 99/1 & 99.5% purity natural white sesame seeds, omega-rich flaxseed, and premium Pakistani organic dates. Built on React and Tailwind CSS with edge hosting on Netlify for 100/100 performance, high-speed FOB/CIF quotation funnels, and verified buyer conversion.',
-      image: '/portfolio/sindhuparas-b2b-sesame-seeds-dates-export.webp',
+      description: 'Engineered a modern, high-speed B2B commodity export showcase portal for machine-cleaned 99/1 & 99.5% purity natural white sesame seeds, omega-rich flaxseed, and premium Pakistani organic dates. Built on React and Tailwind CSS with edge hosting on Netlify for fast edge-hosted performance, high-speed FOB/CIF quotation funnels, and buyer inquiry generation.',
+      image: '/images/mockups/Sindhu-Paras-Mockup.webp',
       fallback: '/images/portfolio/sindhuparas-b2b-sesame-seeds-dates-export.webp',
-      liveUrl: 'https://sindhuparas.netlify.app/',
+      liveUrl: null,
       details: [
         {
           label: 'Commodities Line',
@@ -103,9 +103,9 @@ export default function FeaturedPortfolio({ setActiveTab }) {
       title: 'Zahid Hussain — Scalable Systems & Secure Data Intelligence',
       category: 'Full-Stack MERN Architecture • Cisco Data Analytics • Cisco Cybersecurity',
       description: 'Engineered an enterprise-grade dark telemetry digital showcase highlighting full-stack MERN engineering, Cisco-certified data analytics pipelines, and mission-critical network security standards. Designed to demonstrate scalable backend services, RESTful APIs, and technical consulting authority.',
-      image: '/portfolio/zahid-hussain-full-stack-mern-cisco-portfolio.webp',
+      image: '/images/mockups/Portfolio-Mockup.webp',
       fallback: '/images/portfolio/zahid-hussain-full-stack-mern-cisco-portfolio.webp',
-      liveUrl: 'https://zahidhussainofficial.com/portfolio/',
+      liveUrl: null,
       details: [
         {
           label: 'Core Pillars',
@@ -137,7 +137,7 @@ export default function FeaturedPortfolio({ setActiveTab }) {
         },
         {
           label: 'Measurable Focus',
-          value: 'Enterprise-Grade Security, 100% Data Integrity & Global Technical Consulting',
+          value: 'Enterprise-Grade Security, Data Integrity Focus & Global Technical Consulting',
           icon: (
             <svg viewBox="0 0 24 24" className="w-6 h-6 fill-none stroke-[#f9570c] stroke-2">
               <polyline points="22 7 13.5 15.5 8.5 10.5 2 17" />
@@ -171,15 +171,13 @@ export default function FeaturedPortfolio({ setActiveTab }) {
           </p>
 
           <div className="mt-6">
-            <a
-              href="https://zahidhussainofficial.com/portfolio/"
-              target="_blank"
-              rel="noopener noreferrer"
+            <button
+              onClick={() => setActiveTab?.('projects')}
               className="inline-flex items-center gap-2 bg-[#f9570c] hover:bg-[#e04a05] text-white px-7 py-2.5 rounded-full text-xs font-bold tracking-wide shadow-md shadow-orange-950/20 transition-all hover:scale-105 active:scale-95"
             >
               <CornerDownRight size={14} />
               <span>View All Projects</span>
-            </a>
+            </button>
           </div>
         </div>
 
@@ -204,7 +202,8 @@ export default function FeaturedPortfolio({ setActiveTab }) {
                 />
               </div>
 
-              {/* View Live Project Button */}
+              {/* View Live Project Button (only real client domain) */}
+              {project.liveUrl && (
               <div className="mt-7">
                 <a
                   href={project.liveUrl}
@@ -217,6 +216,7 @@ export default function FeaturedPortfolio({ setActiveTab }) {
                   <ExternalLink size={13} className="ml-0.5" />
                 </a>
               </div>
+              )}
 
               {/* Project Title & Category Info */}
               <div className="text-center max-w-3xl mx-auto mt-9">
@@ -267,16 +267,14 @@ export default function FeaturedPortfolio({ setActiveTab }) {
 
         {/* Bottom CTA */}
         <div className="mt-24 text-center">
-          <a
-            href="https://zahidhussainofficial.com/portfolio/"
-            target="_blank"
-            rel="noopener noreferrer"
+          <button
+            onClick={() => setActiveTab?.('projects')}
             className="inline-flex items-center gap-2 bg-[#f9570c] hover:bg-[#e04a05] text-white px-8 py-3.5 rounded-full text-xs sm:text-sm font-bold tracking-wide shadow-lg shadow-orange-950/20 transition-all hover:scale-105 active:scale-95"
           >
             <CornerDownRight size={16} />
             <span>View Complete Portfolio</span>
             <ExternalLink size={15} className="ml-1" />
-          </a>
+          </button>
         </div>
 
       </div>

@@ -43,7 +43,7 @@ export default function AboutMe({ setActiveTab }) {
     'Custom React & Full-Stack Node.js Applications',
     'WordPress & WooCommerce Architecture',
     'B2B Commodity Export Lead Pipelines',
-    'Core Web Vitals & PageSpeed 95+ Optimization'
+    'Core Web Vitals & PageSpeed optimization'
   ];
 
   return (

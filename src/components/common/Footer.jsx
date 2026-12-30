@@ -7,8 +7,6 @@ export default function Footer({ setActiveTab }) {
   const githubUrl = 'https://github.com/ZahidHussaintech';
   const linkedinUrl = 'https://www.linkedin.com/in/zahidhussainmarketer/';
   const facebookUrl = 'https://www.facebook.com/ZahidHussainPro';
-  const blogUrl = 'https://biztools.zahidhussainofficial.com/';
-  const auditAppUrl = 'https://app.zahidhussainofficial.com/';
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -129,23 +127,44 @@ export default function Footer({ setActiveTab }) {
                 </button>
               </li>
               <li>
-                <a 
-                  href={blogUrl} 
-                  target="_blank" 
-                  rel="noopener noreferrer" 
-                  className="hover:text-[#f9570c] transition-colors inline-flex items-center gap-1"
-                >
-                  <span>BizTools Blog</span>
-                  <ExternalLink size={12} />
-                </a>
+                <button onClick={() => handleNav('technical-seo')} className="hover:text-white transition-colors cursor-pointer">
+                  Technical SEO Services
+                </button>
               </li>
               <li>
-                <a href={auditAppUrl} target="_blank" rel="noopener noreferrer" className="text-slate-400 hover:text-[#f9570c] transition text-sm">RankReady SEO Audit SaaS</a>
+                <button onClick={() => handleNav('core-web-vitals')} className="hover:text-white transition-colors cursor-pointer">
+                  Core Web Vitals Fix
+                </button>
+              </li>
+              <li>
+                <button onClick={() => handleNav('web-development')} className="hover:text-white transition-colors cursor-pointer">
+                  Web Development Services
+                </button>
+              </li>
+              <li>
+                <button onClick={() => handleNav('blog')} className="hover:text-white transition-colors cursor-pointer">
+                  Blog
+                </button>
               </li>
               <li>
                 <button onClick={() => handleNav('contact')} className="hover:text-white transition-colors cursor-pointer">
                   Contact & Consultation
                 </button>
+              </li>
+              <li>
+                <a href="https://app.zahidhussainofficial.com/" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors inline-flex items-center gap-1">
+                  RankReady SEO Audit <ExternalLink size={12} className="text-[#f9570c]" />
+                </a>
+              </li>
+              <li>
+                <a href="https://biztools.zahidhussainofficial.com/" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors inline-flex items-center gap-1">
+                  BizTools Studio <ExternalLink size={12} className="text-[#f9570c]" />
+                </a>
+              </li>
+              <li>
+                <a href="https://clinic.zahidhussainofficial.com/" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors inline-flex items-center gap-1">
+                  ClinicFlow PK <ExternalLink size={12} className="text-[#f9570c]" />
+                </a>
               </li>
             </ul>
           </div>

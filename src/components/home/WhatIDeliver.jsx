@@ -112,16 +112,14 @@ export default function WhatIDeliver({ setActiveTab }) {
 
         {/* Bottom CTA Button */}
         <div className="mt-16 text-center">
-          <a
-            href="https://zahidhussainofficial.com/portfolio/"
-            target="_blank"
-            rel="noopener noreferrer"
+          <button
+            onClick={() => setActiveTab?.('projects')}
             className="inline-flex items-center gap-2 bg-[#f9570c] hover:bg-[#e04a05] text-white px-8 py-3.5 rounded-full text-xs sm:text-sm font-bold tracking-wide shadow-lg shadow-orange-950/20 transition-all hover:scale-105 active:scale-95"
           >
             <CornerDownRight size={16} />
             <span>Explore My Work</span>
             <ArrowRight size={15} className="ml-1" />
-          </a>
+          </button>
         </div>
 
       </div>

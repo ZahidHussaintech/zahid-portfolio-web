@@ -34,15 +34,13 @@ export default function ValueProposition({ setActiveTab }) {
             <span>Hire Me</span>
           </button>
 
-          <a
-            href="https://zahidhussainofficial.com/portfolio"
-            target="_blank"
-            rel="noopener noreferrer"
+          <button
+            onClick={() => setActiveTab?.('projects')}
             className="flex items-center gap-2 bg-[#d9480f] hover:bg-[#c93f0b] text-white px-7 py-3 rounded-full text-xs font-bold tracking-wide shadow-md shadow-orange-700/20 transition-all hover:scale-105 active:scale-95"
           >
             <CornerDownRight size={15} />
             <span>View Portfolio</span>
-          </a>
+          </button>
         </div>
 
       </div>

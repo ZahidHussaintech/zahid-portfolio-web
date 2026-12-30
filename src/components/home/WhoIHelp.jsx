@@ -1,7 +1,8 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { CornerDownRight } from 'lucide-react';
 
 export default function WhoIHelp({ setActiveTab }) {
+  const [openCard, setOpenCard] = useState(null);
   const categories = [
     {
       title: 'Startups',
@@ -86,7 +87,8 @@ export default function WhoIHelp({ setActiveTab }) {
           {categories.map((card, idx) => (
             <article
               key={idx}
-              className="group relative h-[390px] sm:h-[420px] rounded-[22px] overflow-hidden border-[3px] border-transparent hover:border-[#f9570c] transition-all duration-300 shadow-lg cursor-pointer bg-slate-900"
+              onClick={() => setOpenCard(openCard === idx ? null : idx)}
+              className={`group relative h-[390px] sm:h-[420px] rounded-[22px] overflow-hidden border-[3px] transition-all duration-300 shadow-lg cursor-pointer bg-slate-900 ${openCard === idx ? 'border-[#f9570c]' : 'border-transparent hover:border-[#f9570c]'}`}
             >
               {/* Image with Direct public/images path & fallback */}
               <img
@@ -103,7 +105,7 @@ export default function WhoIHelp({ setActiveTab }) {
               />
 
               {/* 1. Default State: Compact Dark Glass Strip */}
-              <div className="absolute inset-x-0 bottom-0 py-4 px-6 bg-slate-950/75 backdrop-blur-sm transition-opacity duration-300 group-hover:opacity-0 group-hover:pointer-events-none flex flex-col items-center justify-center text-center">
+              <div className={`absolute inset-x-0 bottom-0 py-4 px-6 bg-slate-950/75 backdrop-blur-sm transition-opacity duration-300 group-hover:opacity-0 group-hover:pointer-events-none flex flex-col items-center justify-center text-center ${openCard === idx ? 'opacity-0 pointer-events-none' : ''}`}>
                 <h3 className="text-2xl font-serif font-bold text-white tracking-tight">
                   {card.title}
                 </h3>
@@ -113,7 +115,7 @@ export default function WhoIHelp({ setActiveTab }) {
               </div>
 
               {/* 2. Hover State: Half Card Light Transparent Blur Overlay */}
-              <div className="absolute inset-x-0 bottom-0 h-[64%] bg-black/70 backdrop-blur-[6px] px-6 py-6 flex flex-col items-center justify-between text-center opacity-0 translate-y-6 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 ease-out">
+              <div className={`absolute inset-x-0 bottom-0 h-[64%] bg-black/70 backdrop-blur-[6px] px-6 py-6 flex flex-col items-center justify-between text-center transition-all duration-300 ease-out group-hover:opacity-100 group-hover:translate-y-0 group-hover:pointer-events-auto ${openCard === idx ? 'opacity-100 translate-y-0 pointer-events-auto' : 'opacity-0 translate-y-6 pointer-events-none'}`}>
                 <div>
                   <h3 className="text-2xl font-serif font-bold text-white tracking-tight">
                     {card.title}
@@ -128,7 +130,8 @@ export default function WhoIHelp({ setActiveTab }) {
                 </p>
 
                 <button
-                  onClick={() => {
+                  onClick={(e) => {
+                    e.stopPropagation();
                     setActiveTab?.('services');
                     window.scrollTo({ top: 0, behavior: 'smooth' });
                   }}

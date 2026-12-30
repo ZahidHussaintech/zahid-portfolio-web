@@ -244,15 +244,13 @@ export default function SkillsAndTools({ setActiveTab }) {
               ))}
             </div>
 
-            <a
-              href="https://zahidhussainofficial.com/portfolio/"
-              target="_blank"
-              rel="noopener noreferrer"
+            <button
+              onClick={() => setActiveTab?.('projects')}
               className="inline-flex items-center gap-2 bg-[#f9570c] hover:bg-[#e04a05] text-white px-7 py-3 rounded-full text-xs font-bold tracking-wide shadow-md shadow-orange-950/20 transition-all hover:scale-105 active:scale-95"
             >
               <CornerDownRight size={14} />
               <span>View My Credentials</span>
-            </a>
+            </button>
           </div>
 
           {/* Right Column: Filter Tabs + Balanced Cards Grid */}

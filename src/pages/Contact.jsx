@@ -556,7 +556,7 @@ export default function Contact({ setActiveTab }) {
               },
               {
                 title: 'Detail & Performance Driven',
-                desc: 'Obsessed with clean code architecture, 95+ Core Web Vitals, semantic SEO structure, and zero downtime.'
+                desc: 'Obsessed with clean code architecture, Core Web Vitals optimisation, semantic SEO structure, and zero downtime.'
               },
               {
                 title: 'Continuous Tech Adaptation',
